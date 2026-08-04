@@ -72,6 +72,32 @@ export function useSocket({ role = "patient" } = {}) {
     };
   }, [role]);
 
+  // Send disconnect event when patient closes tab / navigates away
+  useEffect(() => {
+    if (role !== "patient") return;
+
+    const sendDisconnect = () => {
+      if (!patientId) return;
+      const payload = JSON.stringify({
+        event: "patient:disconnect",
+        patientId,
+      });
+      // Use Blob with JSON content type so the server can parse it
+      const blob = new Blob([payload], { type: "application/json" });
+      navigator.sendBeacon("/api/realtime", blob);
+    };
+
+    const handleBeforeUnload = () => {
+      sendDisconnect();
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, [role, patientId]);
+
   // Fetch initial patient list for staff
   useEffect(() => {
     if (role === "staff") {

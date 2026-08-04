@@ -86,6 +86,14 @@ export async function POST(req) {
 
       // Broadcast update event
       await pusher.trigger("patient-channel", "patient:updated", patient);
+    } else if (event === "patient:disconnect") {
+      if (patient) {
+        patient.status = "disconnected";
+        patient.lastActivity = new Date().toISOString();
+        patients.set(patientId, patient);
+        // Broadcast update event
+        await pusher.trigger("patient-channel", "patient:updated", patient);
+      }
     }
 
     return new Response(JSON.stringify({ success: true, patient }), {
