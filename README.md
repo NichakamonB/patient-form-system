@@ -1,34 +1,44 @@
 # PatientSync — Real-Time Patient Registration System
 
-A modern, real-time patient registration system built with **Next.js**, **TailwindCSS**, and **Socket.IO**. Patients fill out forms while staff monitors entries live — all synchronized instantly via WebSocket.
+A modern, real-time patient registration system built with **Next.js**, **TailwindCSS**, and **Pusher**. Patients fill out registration forms while staff monitors entries live — all synchronized instantly. Designed for high compatibility with modern serverless hosting platforms like Vercel and Netlify.
+
+---
 
 ## 🚀 Features
 
-- **Patient Form** — Responsive registration form with validation
-- **Staff Dashboard** — Real-time monitoring of all patient entries
-- **Real-Time Sync** — Instant updates via WebSocket (Socket.IO)
-- **Status Tracking** — Active, Submitted, Inactive, Disconnected states
-- **Form Validation** — Required fields, email, phone number validation
-- **Progress Tracking** — Live completion percentage
-- **Responsive Design** — Works on mobile, tablet, and desktop
-- **Dark Mode** — Premium dark UI with glassmorphism effects
+- **Patient Form** — Multi-section form with smart client-side validation
+- **Staff Dashboard** — Live monitoring dashboard of active registrations
+- **Real-Time Sync** — Serverless-friendly instant synchronization via Pusher
+- **Status Indicators** — Real-time tracking of patient status:
+  - 🟢 **Active**: Actively typing or interacting with the form
+  - 🔵 **Submitted**: Successfully completed and sent the registration
+  - ⚫ **Inactive**: Idle for more than 30 seconds
+  - 🔴 **Disconnected**: Closed the registration window without submitting
+- **Progress Tracking** — Live completion percentage calculations as fields are filled
+- **Responsive Layout** — Responsive breakpoints tailored for Mobile, Tablet, and Desktop viewports
+- **Premium Aesthetics** — Dark theme featuring smooth gradients, glassmorphism, and responsive transitions
+
+---
 
 ## 📋 Tech Stack
 
 | Technology | Purpose |
 |-----------|---------|
-| Next.js 16 | React framework |
-| TailwindCSS v4 | Styling |
-| Socket.IO | Real-time WebSocket communication |
-| Node.js | Custom server |
+| **Next.js 16 (App Router)** | Web Application Framework & Serverless API Routes |
+| **TailwindCSS v4** | CSS-in-JS style system with inline theme tokens |
+| **Pusher Channels** | Cloud-based PubSub real-time communication |
+| **Pusher-JS SDK** | Client-side real-time event subscription |
+
+---
 
 ## 🛠️ Setup & Installation
 
 ### Prerequisites
 - Node.js 18+
 - npm
+- A free **Pusher** account (Sign up at [pusher.com](https://pusher.com) - no credit card required)
 
-### Installation
+### 1. Installation
 
 ```bash
 # Clone the repository
@@ -39,83 +49,131 @@ cd patient-form-system
 npm install
 ```
 
-### Running Locally
+### 2. Configure Environment Variables
+Duplicate `.env.example` as `.env.local` and paste your Pusher credentials:
+
+```bash
+# Client-side (Public)
+NEXT_PUBLIC_PUSHER_KEY=your_pusher_key
+NEXT_PUBLIC_PUSHER_CLUSTER=your_pusher_cluster
+
+# Server-side (Private)
+PUSHER_APP_ID=your_pusher_app_id
+PUSHER_SECRET=your_pusher_secret
+```
+
+### 3. Running Locally
 
 ```bash
 # Start the development server
 npm run dev
 ```
 
-The app will be available at:
-- **Home**: http://localhost:3000
-- **Patient Form**: http://localhost:3000/patient
-- **Staff View**: http://localhost:3000/staff
+Open your browser to:
+- **Home**: `http://localhost:3000`
+- **Patient Form**: `http://localhost:3000/patient`
+- **Staff Dashboard**: `http://localhost:3000/staff`
 
-### Testing Real-Time Sync
-
-1. Open http://localhost:3000/staff in one browser tab
-2. Open http://localhost:3000/patient in another tab
-3. Start typing in the patient form — watch data appear in real-time on the staff view!
+---
 
 ## 📁 Project Structure
 
 ```
 patient-form-system/
-├── server.js                    # Custom Next.js server + Socket.IO
 ├── package.json
+├── .env.example
+├── .env.local
 ├── src/
 │   ├── app/
-│   │   ├── layout.js            # Root layout
+│   │   ├── layout.js            # Root layout containing Navbar & global font setup
 │   │   ├── page.js              # Landing page
-│   │   ├── globals.css          # Global styles & animations
+│   │   ├── globals.css          # Theme configs, transitions, and custom animations
 │   │   ├── patient/
-│   │   │   └── page.js          # Patient form page
-│   │   └── staff/
-│   │       └── page.js          # Staff dashboard page
+│   │   │   └── page.js          # Patient Form page container
+│   │   ├── staff/
+│   │   │   └── page.js          # Staff Dashboard page container
+│   │   └── api/
+│   │       └── realtime/
+│   │           └── route.js      # Serverless route handling Pusher trigger events
 │   ├── components/
-│   │   ├── PatientForm.jsx      # Patient registration form
-│   │   ├── StaffDashboard.jsx   # Staff monitoring dashboard
-│   │   ├── PatientCard.jsx      # Individual patient card
-│   │   ├── StatusIndicator.jsx  # Status badge component
-│   │   ├── Navbar.jsx           # Navigation bar
-│   │   └── FormField.jsx        # Reusable form field
+│   │   ├── Navbar.jsx           # Global sticky navigation with hamburger menu
+│   │   ├── FormField.jsx        # Reusable input field with validation error UI
+│   │   ├── StatusIndicator.jsx  # Status badge component with green pulse animation
+│   │   ├── PatientForm.jsx      # Main form component managing client-side events
+│   │   ├── PatientCard.jsx      # Expandable card displaying patient's typed data
+│   │   └── StaffDashboard.jsx   # Dashboard displaying stats, search, & filter controls
 │   ├── hooks/
-│   │   └── useSocket.js         # Socket.IO React hook
+│   │   └── useSocket.js         # Real-time state wrapper hook using Pusher client
 │   └── lib/
-│       └── validation.js        # Form validation utilities
+│       └── validation.js        # Validation rules (email, phone, required fields)
 └── README.md
 ```
 
+---
+
+## 🏛️ Component Architecture & Purposes
+
+### 1. `Navbar`
+- **Purpose**: Provides app navigation and brand identity across pages.
+- **Details**: Built with responsive layouts, converting inline links to an animated mobile hamburger overlay on smaller screens. Includes active link indicators.
+
+### 2. `FormField`
+- **Purpose**: Reusable input component representing text, email, select, date, and textarea types.
+- **Details**: Manages active focus animations and slide-in red error highlights for validation failures. Highly accessible using standard labels and IDs.
+
+### 3. `StatusIndicator`
+- **Purpose**: Displays the real-time interaction state of a patient.
+- **Details**: Renders badge states (`Active`, `Submitted`, `Inactive`, `Disconnected`) dynamically utilizing emerald (pulse), blue, gray, and red colors.
+
+### 4. `PatientForm`
+- **Purpose**: Renders the multi-section registration form for patients.
+- **Details**: 
+  - Collects inputs across 4 groups (Personal, Contact, Preferences, Emergency).
+  - Emits data via `useSocket` (debounced 300ms) to ensure lightweight traffic.
+  - Controls validation rules before allowing submissions.
+
+### 5. `PatientCard`
+- **Purpose**: Displays a summary of a single patient's live progress for staff.
+- **Details**: Features a SVG completion ring and an expandable detailed panel listing all fields filled out by the patient in real-time. Automatically truncates long IDs on mobile.
+
+### 6. `StaffDashboard`
+- **Purpose**: Main administrative monitoring dashboard.
+- **Details**: Displays summary statistics cards, real-time filtering (all/active/submitted/inactive), search bars, and handles list updates received from the real-time event pipeline.
+
+---
+
 ## 🎨 Design Decisions
 
-- **Dark Mode by Default** — Modern, premium feel suitable for medical/clinical environments
-- **TailwindCSS v4** — CSS-based configuration for better performance
-- **Custom Server** — Required for Socket.IO integration with Next.js
-- **In-Memory Storage** — Patient data stored in server memory (no database required for demo)
-- **Debounced Updates** — Form changes are debounced (300ms) to reduce network traffic
-- **30s Inactivity Timeout** — Patients are marked inactive after 30 seconds of no activity
+- **Premium Dark Aesthetics** — Designed using a deep slate background (`#09090b`), glowing gradients, and semi-transparent glass borders to create a clean, modern medical application interface.
+- **TailwindCSS v4 Theme Integration** — Extended inline variables inside `globals.css` to manage custom keyframe animations (`fade-in`, `slide-down`, `pulse-slow`).
+- **Stateless Serverless Compatibility** — Refactored from stateful WebSockets (Socket.IO) to Pusher + Next.js App Router API endpoints to enable seamless deployment on serverless platforms.
+- **Client-Side Debouncing** — Keypress emissions are debounced (300ms) to prevent hitting Pusher message volume limits while keeping the synchronization feeling instantaneous.
+
+---
 
 ## 🔄 Real-Time Synchronization Flow
 
-1. Patient opens form → connects via WebSocket → assigned unique Patient ID
-2. As patient types → form data emitted to server (debounced 300ms)
-3. Server broadcasts update → Staff view receives and displays in real-time
-4. Patient stops typing for 30s → status changes to "Inactive"
-5. Patient submits form → status changes to "Submitted"
-6. Patient disconnects → status changes to "Disconnected"
+```
+[Patient Form Page]                     [Next.js API Route]                   [Staff Dashboard]
+       |                                       |                                      |
+       |--- 1. Input Debounced (300ms) ------->|                                      |
+       |    (POST to /api/realtime)            |                                      |
+       |                                       |--- 2. Trigger Pusher Event --------->|
+       |                                       |    (Channel: patient-channel)        |
+       |                                       |    (Event: patient:updated)          |
+       |                                       |                                      |--- 3. Update React State
+       |                                       |                                      |    (Live render on screen)
+```
 
-## 📱 Responsive Design
-
-- **Mobile** (< 640px): Single column layout, hamburger navigation
-- **Tablet** (640-1024px): Two column form layout
-- **Desktop** (> 1024px): Full layout with sidebar-like navigation
+---
 
 ## 🚢 Deployment
 
-Since this app uses WebSockets (Socket.IO), it requires a server that supports persistent connections. Recommended platforms:
+### Deploying to Vercel or Netlify (Recommended)
 
-- **Railway** — `railway up`
-- **Render** — Connect GitHub repo, set build command to `npm run build`, start command to `npm start`
-- **Heroku** — `heroku create && git push heroku main`
+Because the project is built on standard Next.js App Router and utilizes Pusher's serverless pub-sub model, it can be deployed on standard serverless architectures:
 
-> ⚠️ **Note**: Vercel does not support WebSocket connections. Use the platforms listed above.
+1. Push your repository to **GitHub**.
+2. Connect the repository to **Vercel** or **Netlify**.
+3. Configure the environment variables (`NEXT_PUBLIC_PUSHER_KEY`, `NEXT_PUBLIC_PUSHER_CLUSTER`, `PUSHER_APP_ID`, `PUSHER_SECRET`) in your hosting dashboard.
+4. Deploy! The application will compile and be online instantly.
