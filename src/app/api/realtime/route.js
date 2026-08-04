@@ -1,9 +1,9 @@
 import Pusher from "pusher";
 
 // Fallback configuration if env vars are missing
-const APP_ID = process.env.PUSHER_APP_ID || "1941653";
-const KEY = process.env.NEXT_PUBLIC_PUSHER_KEY || "e45baee3b6a964344d5c";
-const SECRET = process.env.PUSHER_SECRET || "87474a004eb78d91ea11";
+const APP_ID = process.env.PUSHER_APP_ID || "2183075";
+const KEY = process.env.NEXT_PUBLIC_PUSHER_KEY || "188f0f306e588e66c9c7";
+const SECRET = process.env.PUSHER_SECRET || "261f7ce8745726b539b7";
 const CLUSTER = process.env.NEXT_PUBLIC_PUSHER_CLUSTER || "ap1";
 
 const pusher = new Pusher({

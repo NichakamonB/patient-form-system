@@ -36,7 +36,7 @@ export function useSocket({ role = "patient" } = {}) {
   }, [role]);
 
   useEffect(() => {
-    const key = process.env.NEXT_PUBLIC_PUSHER_KEY || "e45baee3b6a964344d5c"; // Fallback key
+    const key = process.env.NEXT_PUBLIC_PUSHER_KEY || "188f0f306e588e66c9c7"; // Fallback key
     const cluster = process.env.NEXT_PUBLIC_PUSHER_CLUSTER || "ap1";
 
     const pusher = new Pusher(key, {
