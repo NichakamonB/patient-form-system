@@ -4,10 +4,9 @@ const next = require("next");
 const { Server } = require("socket.io");
 
 const dev = process.env.NODE_ENV !== "production";
-const hostname = "localhost";
 const port = parseInt(process.env.PORT, 10) || 3000;
 
-const app = next({ dev, hostname, port });
+const app = next({ dev });
 const handle = app.getRequestHandler();
 
 // In-memory store for patient data
@@ -53,9 +52,9 @@ app.prepare().then(() => {
 
   server.listen(port, () => {
     console.log(`\n  ▲ Patient Form System`);
-    console.log(`  - Local:  http://${hostname}:${port}`);
-    console.log(`  - Patient Form: http://${hostname}:${port}/patient`);
-    console.log(`  - Staff View:   http://${hostname}:${port}/staff\n`);
+    console.log(`  - Local:  http://localhost:${port}`);
+    console.log(`  - Patient Form: http://localhost:${port}/patient`);
+    console.log(`  - Staff View:   http://localhost:${port}/staff\n`);
   });
 });
 
