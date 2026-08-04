@@ -19,14 +19,33 @@ const FIELD_LABELS = {
   religion: "Religion",
 };
 
+import { useLanguage } from "@/context/LanguageContext";
+
 export default function PatientCard({ patient }) {
   const [expanded, setExpanded] = useState(false);
+  const { t } = useLanguage();
   const { formData = {}, status, id, connectedAt, completion = 0 } = patient;
+
+  const FIELD_LABELS = {
+    firstName: t("firstName"),
+    middleName: t("middleName"),
+    lastName: t("lastName"),
+    dateOfBirth: t("dob"),
+    gender: t("gender"),
+    phoneNumber: t("phone"),
+    email: t("email"),
+    address: t("address"),
+    preferredLanguage: t("prefLanguage"),
+    nationality: t("nationality"),
+    emergencyContactName: t("emergencyName"),
+    emergencyContactRelationship: t("emergencyRelationship"),
+    religion: t("religion"),
+  };
 
   const displayName =
     [formData.firstName, formData.middleName, formData.lastName]
       .filter(Boolean)
-      .join(" ") || "New Patient";
+      .join(" ") || t("noPatientsTitle");
 
   const filledFields = Object.entries(formData).filter(
     ([, v]) => v && v.trim() !== ""
@@ -41,6 +60,14 @@ export default function PatientCard({ patient }) {
       minute: "2-digit",
       second: "2-digit",
     });
+  };
+
+  const renderGenderValue = (val) => {
+    if (val === "male") return t("male");
+    if (val === "female") return t("female");
+    if (val === "other") return t("other");
+    if (val === "prefer-not-to-say") return t("preferNotToSay");
+    return val;
   };
 
   return (
@@ -146,7 +173,7 @@ export default function PatientCard({ patient }) {
         <div className="border-t border-white/10 p-4 animate-slide-down">
           {filledFields.length === 0 ? (
             <p className="text-gray-500 text-sm text-center py-4">
-              No data entered yet
+              {t("noDataYet")}
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -163,9 +190,7 @@ export default function PatientCard({ patient }) {
                       {label}
                     </dt>
                     <dd className="text-sm text-white break-words">
-                      {key === "gender"
-                        ? value.charAt(0).toUpperCase() + value.slice(1).replace("-", " ")
-                        : value}
+                      {key === "gender" ? renderGenderValue(value) : value}
                     </dd>
                   </div>
                 );
@@ -176,11 +201,11 @@ export default function PatientCard({ patient }) {
           {/* Footer Info */}
           <div className="mt-3 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-gray-600">
             <span>
-              {filledFields.length}/{totalFields} fields filled
+              {filledFields.length}/{totalFields} {t("fieldsFilled")}
             </span>
             {patient.submittedAt && (
               <span className="text-blue-400">
-                Submitted at {formatTime(patient.submittedAt)}
+                {t("submittedAt")} {formatTime(patient.submittedAt)}
               </span>
             )}
           </div>

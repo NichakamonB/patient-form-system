@@ -5,11 +5,14 @@ import PatientCard from "./PatientCard";
 import StatusIndicator from "./StatusIndicator";
 import { useSocket } from "@/hooks/useSocket";
 
+import { useLanguage } from "@/context/LanguageContext";
+
 export default function StaffDashboard() {
   const [patients, setPatients] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const { isConnected, on } = useSocket({ role: "staff" });
+  const { t } = useLanguage();
 
   // Listen for patient events
   useEffect(() => {
@@ -73,10 +76,10 @@ export default function StaffDashboard() {
     });
 
   const filterButtons = [
-    { key: "all", label: "All" },
-    { key: "active", label: "Active" },
-    { key: "submitted", label: "Submitted" },
-    { key: "inactive", label: "Inactive" },
+    { key: "all", label: t("filterAll") },
+    { key: "active", label: t("activePatients") },
+    { key: "submitted", label: t("submittedPatients") },
+    { key: "inactive", label: t("inactivePatients") },
   ];
 
   return (
@@ -84,10 +87,10 @@ export default function StaffDashboard() {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
-          Staff Dashboard
+          {t("staffTitle")}
         </h1>
         <p className="text-gray-400 mt-2 text-sm sm:text-base">
-          Monitor patient registrations in real-time
+          {t("staffSubtitle")}
         </p>
       </div>
 
@@ -106,14 +109,14 @@ export default function StaffDashboard() {
           />
         </span>
         <span className={isConnected ? "text-emerald-400" : "text-red-400"}>
-          {isConnected ? "Live — Receiving updates" : "Disconnected"}
+          {isConnected ? t("liveUpdates") : t("disconnected")}
         </span>
       </div>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         <StatCard
-          label="Total"
+          label={t("totalPatients")}
           count={counts.all}
           gradient="from-indigo-500 to-violet-600"
           icon={
@@ -133,7 +136,7 @@ export default function StaffDashboard() {
           }
         />
         <StatCard
-          label="Active"
+          label={t("activePatients")}
           count={counts.active}
           gradient="from-emerald-500 to-teal-600"
           icon={
@@ -153,7 +156,7 @@ export default function StaffDashboard() {
           }
         />
         <StatCard
-          label="Submitted"
+          label={t("submittedPatients")}
           count={counts.submitted}
           gradient="from-blue-500 to-cyan-600"
           icon={
@@ -173,7 +176,7 @@ export default function StaffDashboard() {
           }
         />
         <StatCard
-          label="Inactive"
+          label={t("inactivePatients")}
           count={counts.inactive}
           gradient="from-gray-500 to-gray-600"
           icon={
@@ -215,7 +218,7 @@ export default function StaffDashboard() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by name, email, or ID..."
+            placeholder={t("searchPlaceholder")}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all"
           />
         </div>
@@ -262,13 +265,13 @@ export default function StaffDashboard() {
             </div>
             <h3 className="text-gray-400 font-medium mb-1">
               {patients.length === 0
-                ? "No patients yet"
-                : "No matching patients"}
+                ? t("noPatientsTitle")
+                : t("noMatchingTitle")}
             </h3>
             <p className="text-gray-600 text-sm">
               {patients.length === 0
-                ? "Waiting for patients to connect and fill the form..."
-                : "Try adjusting your search or filter criteria"}
+                ? t("noPatientsDesc")
+                : t("noMatchingDesc")}
             </p>
           </div>
         ) : (
@@ -277,6 +280,22 @@ export default function StaffDashboard() {
           ))
         )}
       </div>
+    </div>
+  );
+}
+
+function StatCard({ label, count, gradient, icon }) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 hover:bg-white/5 transition-colors">
+      <div className="flex items-center justify-between mb-2">
+        <div
+          className={`w-9 h-9 rounded-lg bg-gradient-to-br ${gradient} flex items-center justify-center text-white shadow-lg opacity-80`}
+        >
+          {icon}
+        </div>
+      </div>
+      <p className="text-2xl font-bold text-white">{count}</p>
+      <p className="text-xs text-gray-500 mt-0.5">{label}</p>
     </div>
   );
 }

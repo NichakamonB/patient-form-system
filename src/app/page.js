@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Home() {
+  const { t } = useLanguage();
+
   return (
     <main className="flex-1 flex flex-col">
       {/* Hero Section */}
@@ -20,22 +25,21 @@ export default function Home() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75 animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-500" />
             </span>
-            Real-Time Patient Management
+            {t("realtimeManagement")}
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 animate-fade-in">
             <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
-              PatientSync
+              {t("landingTitle")}
             </span>
             <br />
             <span className="text-white text-3xl sm:text-4xl lg:text-5xl">
-              Registration System
+              {t("landingSubtitle")}
             </span>
           </h1>
 
           <p className="text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto mb-12 animate-fade-in animation-delay-200 leading-relaxed">
-            A modern, real-time patient registration system. Patients fill forms
-            while staff monitors entries live — all synchronized instantly.
+            {t("landingDesc")}
           </p>
 
           {/* Action Cards */}
@@ -61,13 +65,13 @@ export default function Home() {
                 </svg>
               </div>
               <h3 className="text-white font-semibold text-lg mb-1">
-                Patient Form
+                {t("patientForm")}
               </h3>
               <p className="text-gray-400 text-sm">
-                Fill in your personal details and submit your registration
+                {t("fillDetails")}
               </p>
               <div className="mt-4 flex items-center gap-1 text-indigo-400 text-sm font-medium group-hover:gap-2 transition-all">
-                Open Form
+                {t("openForm")}
                 <svg
                   className="w-4 h-4"
                   fill="none"
@@ -105,13 +109,13 @@ export default function Home() {
                 </svg>
               </div>
               <h3 className="text-white font-semibold text-lg mb-1">
-                Staff View
+                {t("staffView")}
               </h3>
               <p className="text-gray-400 text-sm">
-                Monitor patient registrations and data in real-time
+                {t("monitorDetails")}
               </p>
               <div className="mt-4 flex items-center gap-1 text-emerald-400 text-sm font-medium group-hover:gap-2 transition-all">
-                Open Dashboard
+                {t("openDashboard")}
                 <svg
                   className="w-4 h-4"
                   fill="none"
@@ -150,10 +154,10 @@ export default function Home() {
                 </svg>
               </div>
               <h4 className="text-white text-sm font-medium mb-1">
-                Real-Time Sync
+                {t("featureSync")}
               </h4>
               <p className="text-gray-500 text-xs">
-                Instant updates via WebSocket
+                {t("featureSyncDesc")}
               </p>
             </div>
             <div className="animate-fade-in animation-delay-800">
@@ -173,10 +177,10 @@ export default function Home() {
                 </svg>
               </div>
               <h4 className="text-white text-sm font-medium mb-1">
-                Form Validation
+                {t("featureVal")}
               </h4>
               <p className="text-gray-500 text-xs">
-                Smart validation & error handling
+                {t("featureValDesc")}
               </p>
             </div>
             <div className="animate-fade-in animation-delay-1000">
@@ -196,10 +200,10 @@ export default function Home() {
                 </svg>
               </div>
               <h4 className="text-white text-sm font-medium mb-1">
-                Responsive
+                {t("featureResp")}
               </h4>
               <p className="text-gray-500 text-xs">
-                Works on any device
+                {t("featureRespDesc")}
               </p>
             </div>
           </div>

@@ -47,14 +47,55 @@ const NATIONALITY_OPTIONS = [
   "Other",
 ];
 
+import { useLanguage } from "@/context/LanguageContext";
+
 export default function PatientForm() {
   const [formData, setFormData] = useState(getInitialFormData());
   const [errors, setErrors] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const debounceRef = useRef(null);
+  const { t, tParam, language } = useLanguage();
 
   const { isConnected, patientId, emit } = useSocket({ role: "patient" });
+
+  const GENDER_OPTIONS = [
+    { value: "male", label: t("male") },
+    { value: "female", label: t("female") },
+    { value: "other", label: t("other") },
+    { value: "prefer-not-to-say", label: t("preferNotToSay") },
+  ];
+
+  const LANGUAGE_OPTIONS = [
+    "English",
+    "Thai",
+    "Mandarin",
+    "Japanese",
+    "Korean",
+    "Spanish",
+    "French",
+    "German",
+    "Arabic",
+    "Hindi",
+    "Portuguese",
+    "Russian",
+    "Other",
+  ];
+
+  const NATIONALITY_OPTIONS = [
+    "Thai",
+    "American",
+    "British",
+    "Canadian",
+    "Australian",
+    "Chinese",
+    "Japanese",
+    "Korean",
+    "Indian",
+    "German",
+    "French",
+    "Other",
+  ];
 
   // Debounced emit to server
   const emitUpdate = useCallback(
@@ -139,14 +180,13 @@ export default function PatientForm() {
           </svg>
         </div>
         <h2 className="text-2xl font-bold text-white mb-2">
-          Form Submitted Successfully!
+          {t("submitSuccess")}
         </h2>
         <p className="text-gray-400 text-center max-w-md">
-          Thank you, {formData.firstName}. Your information has been recorded.
-          A staff member will review your details shortly.
+          {tParam("submitSuccessDesc", { name: formData.firstName })}
         </p>
         <div className="mt-4 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-500 text-sm">
-          Patient ID: {patientId}
+          {t("patientIdLabel")}: {patientId}
         </div>
       </div>
     );
@@ -157,11 +197,10 @@ export default function PatientForm() {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
-          Patient Registration
+          {t("regTitle")}
         </h1>
         <p className="text-gray-400 mt-2">
-          Please fill in your personal details below. Fields marked with{" "}
-          <span className="text-red-400">*</span> are required.
+          {t("regSubtitle")}
         </p>
       </div>
 
@@ -182,10 +221,10 @@ export default function PatientForm() {
               />
             </span>
             <span className={isConnected ? "text-emerald-400" : "text-red-400"}>
-              {isConnected ? "Connected" : "Disconnected"}
+              {isConnected ? t("connected") : t("disconnected")}
             </span>
           </div>
-          <span className="text-gray-500">{completion}% complete</span>
+          <span className="text-gray-500">{completion}% {t("complete")}</span>
         </div>
         <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
           <div
@@ -203,38 +242,38 @@ export default function PatientForm() {
             <span className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-sm font-bold">
               1
             </span>
-            Personal Information
+            {t("sectionPersonal")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <FormField
               id="firstName"
-              label="First Name"
+              label={t("firstName")}
               value={formData.firstName}
               onChange={handleChange("firstName")}
               error={errors.firstName}
               required
-              placeholder="John"
+              placeholder={t("placeholderFirst")}
             />
             <FormField
               id="middleName"
-              label="Middle Name"
+              label={t("middleName")}
               value={formData.middleName}
               onChange={handleChange("middleName")}
               error={errors.middleName}
-              placeholder="William"
+              placeholder={t("placeholderMiddle")}
             />
             <FormField
               id="lastName"
-              label="Last Name"
+              label={t("lastName")}
               value={formData.lastName}
               onChange={handleChange("lastName")}
               error={errors.lastName}
               required
-              placeholder="Doe"
+              placeholder={t("placeholderLast")}
             />
             <FormField
               id="dateOfBirth"
-              label="Date of Birth"
+              label={t("dob")}
               type="date"
               value={formData.dateOfBirth}
               onChange={handleChange("dateOfBirth")}
@@ -243,23 +282,25 @@ export default function PatientForm() {
             />
             <FormField
               id="gender"
-              label="Gender"
+              label={t("gender")}
               type="select"
               value={formData.gender}
               onChange={handleChange("gender")}
               error={errors.gender}
               required
               options={GENDER_OPTIONS}
+              placeholder={t("selectGender")}
             />
             <FormField
               id="nationality"
-              label="Nationality"
+              label={t("nationality")}
               type="select"
               value={formData.nationality}
               onChange={handleChange("nationality")}
               error={errors.nationality}
               required
               options={NATIONALITY_OPTIONS}
+              placeholder={t("selectNat")}
             />
           </div>
         </section>
@@ -270,39 +311,39 @@ export default function PatientForm() {
             <span className="w-8 h-8 rounded-lg bg-violet-500/10 flex items-center justify-center text-violet-400 text-sm font-bold">
               2
             </span>
-            Contact Information
+            {t("sectionContact")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField
               id="phoneNumber"
-              label="Phone Number"
+              label={t("phone")}
               type="tel"
               value={formData.phoneNumber}
               onChange={handleChange("phoneNumber")}
               error={errors.phoneNumber}
               required
-              placeholder="+66 812 345 678"
+              placeholder={t("placeholderPhone")}
             />
             <FormField
               id="email"
-              label="Email"
+              label={t("email")}
               type="email"
               value={formData.email}
               onChange={handleChange("email")}
               error={errors.email}
               required
-              placeholder="john.doe@example.com"
+              placeholder={t("placeholderEmail")}
             />
             <div className="sm:col-span-2">
               <FormField
                 id="address"
-                label="Address"
+                label={t("address")}
                 type="textarea"
                 value={formData.address}
                 onChange={handleChange("address")}
                 error={errors.address}
                 required
-                placeholder="123 Main St, City, Country"
+                placeholder={t("placeholderAddress")}
                 rows={3}
               />
             </div>
@@ -315,26 +356,27 @@ export default function PatientForm() {
             <span className="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 text-sm font-bold">
               3
             </span>
-            Preferences
+            {t("sectionPreferences")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField
               id="preferredLanguage"
-              label="Preferred Language"
+              label={t("prefLanguage")}
               type="select"
               value={formData.preferredLanguage}
               onChange={handleChange("preferredLanguage")}
               error={errors.preferredLanguage}
               required
               options={LANGUAGE_OPTIONS}
+              placeholder={t("selectLang")}
             />
             <FormField
               id="religion"
-              label="Religion"
+              label={t("religion")}
               value={formData.religion}
               onChange={handleChange("religion")}
               error={errors.religion}
-              placeholder="e.g. Buddhism, Christianity"
+              placeholder={t("placeholderReligion")}
             />
           </div>
         </section>
@@ -345,24 +387,24 @@ export default function PatientForm() {
             <span className="w-8 h-8 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400 text-sm font-bold">
               4
             </span>
-            Emergency Contact
+            {t("sectionEmergency")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField
               id="emergencyContactName"
-              label="Contact Name"
+              label={t("emergencyName")}
               value={formData.emergencyContactName}
               onChange={handleChange("emergencyContactName")}
               error={errors.emergencyContactName}
-              placeholder="Jane Doe"
+              placeholder={t("placeholderEmergencyName")}
             />
             <FormField
               id="emergencyContactRelationship"
-              label="Relationship"
+              label={t("emergencyRelationship")}
               value={formData.emergencyContactRelationship}
               onChange={handleChange("emergencyContactRelationship")}
               error={errors.emergencyContactRelationship}
-              placeholder="Spouse, Parent, Sibling..."
+              placeholder={t("placeholderEmergencyRel")}
             />
           </div>
         </section>
@@ -399,11 +441,11 @@ export default function PatientForm() {
                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
                   />
                 </svg>
-                Submitting...
+                {t("submittingBtn")}
               </>
             ) : (
               <>
-                Submit Registration
+                {t("submitBtn")}
                 <svg
                   className="w-5 h-5"
                   fill="none"
@@ -422,7 +464,7 @@ export default function PatientForm() {
           </button>
           {!isConnected && (
             <p className="mt-2 text-sm text-red-400">
-              ⚠️ Not connected to server. Please wait for connection...
+              {t("connWarning")}
             </p>
           )}
         </div>
