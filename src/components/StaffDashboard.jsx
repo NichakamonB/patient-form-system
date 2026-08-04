@@ -299,19 +299,3 @@ function StatCard({ label, count, gradient, icon }) {
     </div>
   );
 }
-
-function StatCard({ label, count, gradient, icon }) {
-  return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 hover:bg-white/5 transition-colors">
-      <div className="flex items-center justify-between mb-2">
-        <div
-          className={`w-9 h-9 rounded-lg bg-gradient-to-br ${gradient} flex items-center justify-center text-white shadow-lg opacity-80`}
-        >
-          {icon}
-        </div>
-      </div>
-      <p className="text-2xl font-bold text-white">{count}</p>
-      <p className="text-xs text-gray-500 mt-0.5">{label}</p>
-    </div>
-  );
-}
