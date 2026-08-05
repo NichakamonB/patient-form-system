@@ -17,13 +17,13 @@ export default function FormField({
   disabled = false,
 }) {
   const baseInputClasses = `
-    w-full px-4 py-3 rounded-xl border bg-white/5 backdrop-blur-sm
-    text-white placeholder-gray-500
+    w-full px-4 py-3 rounded-xl border bg-[#F8FAFC]
+    text-slate-800 placeholder-slate-400
     transition-all duration-300 ease-out
-    focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500
-    hover:border-gray-500
+    focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 focus:bg-white
+    hover:border-slate-300
     disabled:opacity-50 disabled:cursor-not-allowed
-    ${error ? "border-red-500/70 ring-1 ring-red-500/30" : "border-white/10"}
+    ${error ? "border-rose-400 ring-1 ring-rose-400/30" : "border-slate-200"}
   `;
 
   const renderInput = () => {
@@ -37,19 +37,19 @@ export default function FormField({
           required={required}
           disabled={disabled}
           style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 8L1 3h10z'/%3E%3C/svg%3E")`,
+            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E")`,
             backgroundRepeat: "no-repeat",
             backgroundPosition: "right 12px center",
           }}
         >
-          <option value="" className="bg-gray-900 text-gray-400">
+          <option value="" className="bg-white text-slate-400">
             {placeholder || `Select ${label}`}
           </option>
           {options.map((opt) => (
             <option
               key={typeof opt === "string" ? opt : opt.value}
               value={typeof opt === "string" ? opt : opt.value}
-              className="bg-gray-900 text-white"
+              className="bg-white text-slate-800"
             >
               {typeof opt === "string" ? opt : opt.label}
             </option>
@@ -91,19 +91,19 @@ export default function FormField({
     <div className="group space-y-1.5">
       <label
         htmlFor={id}
-        className="block text-sm font-medium text-gray-300 transition-colors group-focus-within:text-indigo-400"
+        className="block text-sm font-medium text-slate-600 transition-colors group-focus-within:text-teal-600"
       >
         {label}
-        {required && <span className="text-red-400 ml-1">*</span>}
+        {required && <span className="text-rose-500 ml-1">*</span>}
         {!required && (
-          <span className="text-gray-600 ml-1 text-xs font-normal">
+          <span className="text-slate-400 ml-1 text-xs font-normal">
             (optional)
           </span>
         )}
       </label>
       {renderInput()}
       {error && (
-        <p className="text-red-400 text-xs mt-1 flex items-center gap-1 animate-slide-in">
+        <p className="text-rose-500 text-xs mt-1 flex items-center gap-1 animate-slide-in">
           <svg
             className="w-3.5 h-3.5 flex-shrink-0"
             fill="currentColor"

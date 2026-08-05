@@ -9,44 +9,6 @@ import {
 } from "@/lib/validation";
 import { useSocket } from "@/hooks/useSocket";
 
-const GENDER_OPTIONS = [
-  { value: "male", label: "Male" },
-  { value: "female", label: "Female" },
-  { value: "other", label: "Other" },
-  { value: "prefer-not-to-say", label: "Prefer not to say" },
-];
-
-const LANGUAGE_OPTIONS = [
-  "English",
-  "Thai",
-  "Mandarin",
-  "Japanese",
-  "Korean",
-  "Spanish",
-  "French",
-  "German",
-  "Arabic",
-  "Hindi",
-  "Portuguese",
-  "Russian",
-  "Other",
-];
-
-const NATIONALITY_OPTIONS = [
-  "Thai",
-  "American",
-  "British",
-  "Canadian",
-  "Australian",
-  "Chinese",
-  "Japanese",
-  "Korean",
-  "Indian",
-  "German",
-  "French",
-  "Other",
-];
-
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function PatientForm() {
@@ -179,13 +141,13 @@ export default function PatientForm() {
             />
           </svg>
         </div>
-        <h2 className="text-2xl font-bold text-white mb-2">
+        <h2 className="text-2xl font-bold text-slate-800 mb-2">
           {t("submitSuccess")}
         </h2>
-        <p className="text-gray-400 text-center max-w-md">
+        <p className="text-slate-500 text-center max-w-md">
           {tParam("submitSuccessDesc", { name: formData.firstName })}
         </p>
-        <div className="mt-4 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-500 text-sm">
+        <div className="mt-4 px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-slate-500 text-sm">
           {t("patientIdLabel")}: {patientId}
         </div>
       </div>
@@ -196,10 +158,10 @@ export default function PatientForm() {
     <div className="animate-fade-in">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-teal-600 to-indigo-600 bg-clip-text text-transparent">
           {t("regTitle")}
         </h1>
-        <p className="text-gray-400 mt-2">
+        <p className="text-slate-500 mt-2">
           {t("regSubtitle")}
         </p>
       </div>
@@ -211,24 +173,24 @@ export default function PatientForm() {
             <span className="relative flex h-2.5 w-2.5">
               <span
                 className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                  isConnected ? "bg-emerald-400 animate-ping" : "bg-red-400"
+                  isConnected ? "bg-emerald-400 animate-ping" : "bg-rose-400"
                 }`}
               />
               <span
                 className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
-                  isConnected ? "bg-emerald-500" : "bg-red-500"
+                  isConnected ? "bg-emerald-500" : "bg-rose-500"
                 }`}
               />
             </span>
-            <span className={isConnected ? "text-emerald-400" : "text-red-400"}>
+            <span className={isConnected ? "text-emerald-600" : "text-rose-600"}>
               {isConnected ? t("connected") : t("disconnected")}
             </span>
           </div>
-          <span className="text-gray-500">{completion}% {t("complete")}</span>
+          <span className="text-slate-400">{completion}% {t("complete")}</span>
         </div>
-        <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+        <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-500 ease-out"
+            className="h-full bg-gradient-to-r from-teal-500 to-indigo-500 rounded-full transition-all duration-500 ease-out"
             style={{ width: `${completion}%` }}
           />
         </div>
@@ -238,8 +200,8 @@ export default function PatientForm() {
       <form onSubmit={handleSubmit} className="space-y-8" noValidate>
         {/* Personal Information */}
         <section>
-          <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-sm font-bold">
+          <h2 className="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2">
+            <span className="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center text-teal-600 text-sm font-bold">
               1
             </span>
             {t("sectionPersonal")}
@@ -307,8 +269,8 @@ export default function PatientForm() {
 
         {/* Contact Information */}
         <section>
-          <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-lg bg-violet-500/10 flex items-center justify-center text-violet-400 text-sm font-bold">
+          <h2 className="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2">
+            <span className="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 text-sm font-bold">
               2
             </span>
             {t("sectionContact")}
@@ -352,8 +314,8 @@ export default function PatientForm() {
 
         {/* Preferences */}
         <section>
-          <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 text-sm font-bold">
+          <h2 className="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2">
+            <span className="w-8 h-8 rounded-lg bg-violet-50 flex items-center justify-center text-violet-600 text-sm font-bold">
               3
             </span>
             {t("sectionPreferences")}
@@ -383,8 +345,8 @@ export default function PatientForm() {
 
         {/* Emergency Contact */}
         <section>
-          <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400 text-sm font-bold">
+          <h2 className="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2">
+            <span className="w-8 h-8 rounded-lg bg-rose-50 flex items-center justify-center text-rose-500 text-sm font-bold">
               4
             </span>
             {t("sectionEmergency")}
@@ -410,12 +372,12 @@ export default function PatientForm() {
         </section>
 
         {/* Submit Button */}
-        <div className="pt-4 border-t border-white/10">
+        <div className="pt-4 border-t border-slate-200">
           <button
             type="submit"
             disabled={isSubmitting || !isConnected}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-semibold
-              hover:from-indigo-600 hover:to-violet-700 hover:shadow-lg hover:shadow-indigo-500/25
+            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-teal-500 to-teal-600 text-white font-semibold
+              hover:from-teal-600 hover:to-teal-700 hover:shadow-lg hover:shadow-teal-500/25
               active:scale-[0.98] transition-all duration-200
               disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none
               flex items-center justify-center gap-2"
@@ -463,7 +425,7 @@ export default function PatientForm() {
             )}
           </button>
           {!isConnected && (
-            <p className="mt-2 text-sm text-red-400">
+            <p className="mt-2 text-sm text-rose-500">
               {t("connWarning")}
             </p>
           )}

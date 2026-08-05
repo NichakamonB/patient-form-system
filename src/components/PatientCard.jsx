@@ -3,22 +3,6 @@
 import { useState } from "react";
 import StatusIndicator from "./StatusIndicator";
 
-const FIELD_LABELS = {
-  firstName: "First Name",
-  middleName: "Middle Name",
-  lastName: "Last Name",
-  dateOfBirth: "Date of Birth",
-  gender: "Gender",
-  phoneNumber: "Phone Number",
-  email: "Email",
-  address: "Address",
-  preferredLanguage: "Preferred Language",
-  nationality: "Nationality",
-  emergencyContactName: "Emergency Contact",
-  emergencyContactRelationship: "Relationship",
-  religion: "Religion",
-};
-
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function PatientCard({ patient }) {
@@ -74,17 +58,17 @@ export default function PatientCard({ patient }) {
     <div
       className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
         status === "active"
-          ? "border-emerald-500/30 bg-emerald-500/5 shadow-lg shadow-emerald-500/5"
+          ? "border-emerald-200 bg-emerald-50/50 shadow-sm shadow-emerald-100"
           : status === "submitted"
-          ? "border-blue-500/30 bg-blue-500/5"
+          ? "border-sky-200 bg-sky-50/50"
           : status === "disconnected"
-          ? "border-red-500/20 bg-red-500/5"
-          : "border-white/10 bg-white/[0.02]"
+          ? "border-rose-200 bg-rose-50/50"
+          : "border-slate-200 bg-white"
       }`}
     >
       {/* Card Header */}
       <div
-        className="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 transition-colors"
+        className="flex items-center justify-between p-4 cursor-pointer hover:bg-slate-50/50 transition-colors"
         onClick={() => setExpanded(!expanded)}
       >
         <div className="flex items-center gap-3 min-w-0">
@@ -92,18 +76,18 @@ export default function PatientCard({ patient }) {
           <div
             className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-semibold text-sm ${
               status === "submitted"
-                ? "bg-blue-500/20 text-blue-400"
+                ? "bg-sky-100 text-sky-700"
                 : status === "active"
-                ? "bg-emerald-500/20 text-emerald-400"
-                : "bg-gray-500/20 text-gray-400"
+                ? "bg-emerald-100 text-emerald-700"
+                : "bg-slate-100 text-slate-500"
             }`}
           >
             {formData.firstName ? formData.firstName[0].toUpperCase() : "?"}
           </div>
 
           <div className="min-w-0">
-            <h3 className="text-white font-medium truncate">{displayName}</h3>
-            <div className="flex items-center gap-2 text-xs text-gray-500 truncate">
+            <h3 className="text-slate-800 font-medium truncate">{displayName}</h3>
+            <div className="flex items-center gap-2 text-xs text-slate-400 truncate">
               <span className="truncate">{id}</span>
               <span>•</span>
               <span>{formatTime(connectedAt)}</span>
@@ -124,7 +108,7 @@ export default function PatientCard({ patient }) {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
-                className="text-white/5"
+                className="text-slate-100"
               />
               <circle
                 cx="18"
@@ -136,22 +120,22 @@ export default function PatientCard({ patient }) {
                 strokeLinecap="round"
                 className={`transition-all duration-500 ${
                   completion === 100
-                    ? "text-blue-500"
+                    ? "text-sky-500"
                     : completion > 50
-                    ? "text-indigo-500"
-                    : "text-violet-500"
+                    ? "text-teal-500"
+                    : "text-indigo-500"
                 }`}
                 stroke="currentColor"
               />
             </svg>
-            <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-gray-400">
+            <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-slate-500">
               {completion}%
             </span>
           </div>
 
           {/* Expand/Collapse Arrow */}
           <svg
-            className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
+            className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${
               expanded ? "rotate-180" : ""
             }`}
             fill="none"
@@ -170,9 +154,9 @@ export default function PatientCard({ patient }) {
 
       {/* Expanded Details */}
       {expanded && (
-        <div className="border-t border-white/10 p-4 animate-slide-down">
+        <div className="border-t border-slate-200 p-4 animate-slide-down">
           {filledFields.length === 0 ? (
-            <p className="text-gray-500 text-sm text-center py-4">
+            <p className="text-slate-400 text-sm text-center py-4">
               {t("noDataYet")}
             </p>
           ) : (
@@ -184,12 +168,12 @@ export default function PatientCard({ patient }) {
                 return (
                   <div
                     key={key}
-                    className="rounded-xl bg-white/5 px-3 py-2.5 space-y-0.5"
+                    className="rounded-xl bg-slate-50 px-3 py-2.5 space-y-0.5"
                   >
-                    <dt className="text-[11px] font-medium text-gray-500 uppercase tracking-wider">
+                    <dt className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
                       {label}
                     </dt>
-                    <dd className="text-sm text-white break-words">
+                    <dd className="text-sm text-slate-800 break-words">
                       {key === "gender" ? renderGenderValue(value) : value}
                     </dd>
                   </div>
@@ -199,12 +183,12 @@ export default function PatientCard({ patient }) {
           )}
 
           {/* Footer Info */}
-          <div className="mt-3 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-gray-600">
+          <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
             <span>
               {filledFields.length}/{totalFields} {t("fieldsFilled")}
             </span>
             {patient.submittedAt && (
-              <span className="text-blue-400">
+              <span className="text-sky-600">
                 {t("submittedAt")} {formatTime(patient.submittedAt)}
               </span>
             )}

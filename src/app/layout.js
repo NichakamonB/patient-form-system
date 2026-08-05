@@ -20,7 +20,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#09090b] text-white overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-[#FAFBFC] text-slate-800 overflow-x-hidden">
         <LanguageProvider>
           <Navbar />
           {children}

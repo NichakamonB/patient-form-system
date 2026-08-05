@@ -13,10 +13,10 @@
   --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
 }
 
-/* ===== Color Variables ===== */
+/* ===== Color Variables (Light Mode) ===== */
 :root {
-  --background: #09090b;
-  --foreground: #fafafa;
+  --background: #FAFBFC;
+  --foreground: #1E293B;
 }
 
 /* ===== Base Styles ===== */
@@ -126,30 +126,29 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(100, 116, 139, 0.2);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(100, 116, 139, 0.35);
 }
 
 /* ===== Selection ===== */
 ::selection {
-  background: rgba(99, 102, 241, 0.3);
-  color: white;
+  background: rgba(13, 148, 136, 0.15);
+  color: #0D9488;
 }
 
 /* ===== Focus Visible ===== */
 *:focus-visible {
-  outline: 2px solid rgba(99, 102, 241, 0.5);
+  outline: 2px solid rgba(13, 148, 136, 0.5);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 /* ===== Date Input Styling ===== */
 input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.5);
   cursor: pointer;
 }
 

@@ -86,10 +86,10 @@ export default function StaffDashboard() {
     <div className="animate-fade-in overflow-hidden">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
+        <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-teal-600 to-indigo-600 bg-clip-text text-transparent">
           {t("staffTitle")}
         </h1>
-        <p className="text-gray-400 mt-2 text-sm sm:text-base">
+        <p className="text-slate-500 mt-2 text-sm sm:text-base">
           {t("staffSubtitle")}
         </p>
       </div>
@@ -99,16 +99,16 @@ export default function StaffDashboard() {
         <span className="relative flex h-2.5 w-2.5">
           <span
             className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${
-              isConnected ? "bg-emerald-400 animate-ping" : "bg-red-400"
+              isConnected ? "bg-emerald-400 animate-ping" : "bg-rose-400"
             }`}
           />
           <span
             className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
-              isConnected ? "bg-emerald-500" : "bg-red-500"
+              isConnected ? "bg-emerald-500" : "bg-rose-500"
             }`}
           />
         </span>
-        <span className={isConnected ? "text-emerald-400" : "text-red-400"}>
+        <span className={isConnected ? "text-emerald-600" : "text-rose-600"}>
           {isConnected ? t("liveUpdates") : t("disconnected")}
         </span>
       </div>
@@ -118,7 +118,7 @@ export default function StaffDashboard() {
         <StatCard
           label={t("totalPatients")}
           count={counts.all}
-          gradient="from-indigo-500 to-violet-600"
+          gradient="from-teal-500 to-teal-600"
           icon={
             <svg
               className="w-5 h-5"
@@ -138,7 +138,7 @@ export default function StaffDashboard() {
         <StatCard
           label={t("activePatients")}
           count={counts.active}
-          gradient="from-emerald-500 to-teal-600"
+          gradient="from-emerald-500 to-emerald-600"
           icon={
             <svg
               className="w-5 h-5"
@@ -158,7 +158,7 @@ export default function StaffDashboard() {
         <StatCard
           label={t("submittedPatients")}
           count={counts.submitted}
-          gradient="from-blue-500 to-cyan-600"
+          gradient="from-sky-500 to-sky-600"
           icon={
             <svg
               className="w-5 h-5"
@@ -178,7 +178,7 @@ export default function StaffDashboard() {
         <StatCard
           label={t("inactivePatients")}
           count={counts.inactive}
-          gradient="from-gray-500 to-gray-600"
+          gradient="from-slate-400 to-slate-500"
           icon={
             <svg
               className="w-5 h-5"
@@ -202,7 +202,7 @@ export default function StaffDashboard() {
         {/* Search */}
         <div className="relative flex-1">
           <svg
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth={1.5}
@@ -219,24 +219,24 @@ export default function StaffDashboard() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all"
           />
         </div>
 
         {/* Filter Buttons */}
-        <div className="flex gap-1 bg-white/5 rounded-xl p-1 border border-white/10 overflow-x-auto flex-shrink-0">
+        <div className="flex gap-1 bg-slate-100 rounded-xl p-1 border border-slate-200 overflow-x-auto flex-shrink-0">
           {filterButtons.map(({ key, label }) => (
             <button
               key={key}
               onClick={() => setStatusFilter(key)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
                 statusFilter === key
-                  ? "bg-white/10 text-white shadow-sm"
-                  : "text-gray-500 hover:text-gray-300"
+                  ? "bg-white text-slate-800 shadow-sm"
+                  : "text-slate-500 hover:text-slate-700"
               }`}
             >
               {label}
-              <span className="ml-1 text-gray-600">
+              <span className="ml-1 text-slate-400">
                 {counts[key]}
               </span>
             </button>
@@ -248,9 +248,9 @@ export default function StaffDashboard() {
       <div className="space-y-3">
         {filteredPatients.length === 0 ? (
           <div className="text-center py-16">
-            <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4">
               <svg
-                className="w-8 h-8 text-gray-600"
+                className="w-8 h-8 text-slate-400"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1}
@@ -263,12 +263,12 @@ export default function StaffDashboard() {
                 />
               </svg>
             </div>
-            <h3 className="text-gray-400 font-medium mb-1">
+            <h3 className="text-slate-600 font-medium mb-1">
               {patients.length === 0
                 ? t("noPatientsTitle")
                 : t("noMatchingTitle")}
             </h3>
-            <p className="text-gray-600 text-sm">
+            <p className="text-slate-400 text-sm">
               {patients.length === 0
                 ? t("noPatientsDesc")
                 : t("noMatchingDesc")}
@@ -286,16 +286,16 @@ export default function StaffDashboard() {
 
 function StatCard({ label, count, gradient, icon }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 hover:bg-white/5 transition-colors">
+    <div className="rounded-xl border border-slate-200 bg-white p-4 hover:shadow-md hover:border-slate-300 transition-all duration-200">
       <div className="flex items-center justify-between mb-2">
         <div
-          className={`w-9 h-9 rounded-lg bg-gradient-to-br ${gradient} flex items-center justify-center text-white shadow-lg opacity-80`}
+          className={`w-9 h-9 rounded-lg bg-gradient-to-br ${gradient} flex items-center justify-center text-white shadow-lg opacity-90`}
         >
           {icon}
         </div>
       </div>
-      <p className="text-2xl font-bold text-white">{count}</p>
-      <p className="text-xs text-gray-500 mt-0.5">{label}</p>
+      <p className="text-2xl font-bold text-slate-800">{count}</p>
+      <p className="text-xs text-slate-500 mt-0.5">{label}</p>
     </div>
   );
 }
