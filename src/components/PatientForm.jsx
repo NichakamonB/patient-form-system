@@ -17,6 +17,7 @@ export default function PatientForm() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const debounceRef = useRef(null);
+  const idleTimerRef = useRef(null);
   const { t, tParam, language } = useLanguage();
 
   const { isConnected, patientId, emit } = useSocket({ role: "patient" });
@@ -59,9 +60,19 @@ export default function PatientForm() {
     "Other",
   ];
 
+  // Reset idle timer on any activity — sends inactive after 30s of no typing
+  const resetIdleTimer = useCallback(() => {
+    if (isSubmitted) return;
+    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    idleTimerRef.current = setTimeout(() => {
+      emit("patient:inactive", {});
+    }, 30000);
+  }, [emit, isSubmitted]);
+
   // Debounced emit to server
   const emitUpdate = useCallback(
     (newFormData) => {
+      resetIdleTimer();
       if (debounceRef.current) clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
         emit("patient:update", {
@@ -70,8 +81,15 @@ export default function PatientForm() {
         });
       }, 300);
     },
-    [emit]
+    [emit, resetIdleTimer]
   );
+
+  // Clean up idle timer on unmount
+  useEffect(() => {
+    return () => {
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    };
+  }, []);
 
   // Handle field change
   const handleChange = useCallback(

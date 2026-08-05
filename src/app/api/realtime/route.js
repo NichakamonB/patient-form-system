@@ -62,7 +62,8 @@ export async function POST(req) {
       } else {
         // Update existing patient record
         patient.formData = formData || patient.formData;
-        patient.status = status || "active";
+        // Reset to active if patient was inactive (they started typing again)
+        patient.status = (patient.status === "inactive" || patient.status === "active") ? "active" : patient.status;
         patient.lastActivity = new Date().toISOString();
         patient.completion = completion !== undefined ? completion : patient.completion;
         patients.set(patientId, patient);
@@ -89,6 +90,14 @@ export async function POST(req) {
     } else if (event === "patient:disconnect") {
       if (patient) {
         patient.status = "disconnected";
+        patient.lastActivity = new Date().toISOString();
+        patients.set(patientId, patient);
+        // Broadcast update event
+        await pusher.trigger("patient-channel", "patient:updated", patient);
+      }
+    } else if (event === "patient:inactive") {
+      if (patient && patient.status === "active") {
+        patient.status = "inactive";
         patient.lastActivity = new Date().toISOString();
         patients.set(patientId, patient);
         // Broadcast update event

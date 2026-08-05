@@ -12,11 +12,12 @@ A modern, real-time patient registration system built with **Next.js**, **Tailwi
 - **Status Indicators** — Real-time tracking of patient status:
   - 🟢 **Active**: Actively typing or interacting with the form
   - 🔵 **Submitted**: Successfully completed and sent the registration
-  - ⚫ **Inactive**: Idle for more than 30 seconds
+  - ⚫ **Inactive**: No interaction for more than 30 seconds (auto-detected client-side idle timer)
   - 🔴 **Disconnected**: Closed the registration window without submitting
-- **Progress Tracking** — Live completion percentage calculations as fields are filled
+- **Progress Tracking** — Live completion percentage calculated per field as patient types
 - **Responsive Layout** — Responsive breakpoints tailored for Mobile, Tablet, and Desktop viewports
-- **Premium Aesthetics** — Dark theme featuring smooth gradients, glassmorphism, and responsive transitions
+- **Premium Light Mode UI** — Clean white theme with Teal/Indigo palette, smooth micro-animations
+- **Bilingual Support** — Full English / Thai language toggle on the Navbar
 
 ---
 
@@ -130,6 +131,7 @@ patient-form-system/
 - **Details**: 
   - Collects inputs across 4 groups (Personal, Contact, Preferences, Emergency).
   - Emits data via `useSocket` (debounced 300ms) to ensure lightweight traffic.
+  - Runs a 30-second idle timer that resets on every keystroke; fires `patient:inactive` if patient stops interacting.
   - Controls validation rules before allowing submissions.
 
 ### 5. `PatientCard`
@@ -144,10 +146,13 @@ patient-form-system/
 
 ## 🎨 Design Decisions
 
-- **Premium Dark Aesthetics** — Designed using a deep slate background (`#09090b`), glowing gradients, and semi-transparent glass borders to create a clean, modern medical application interface.
+- **Premium Light Mode Palette** — Uses a curated Teal (`#0D9488`) + Indigo (`#4F46E5`) palette on a snow-white (`#FAFBFC`) background, providing a clean, professional medical UI with high readability.
 - **TailwindCSS v4 Theme Integration** — Extended inline variables inside `globals.css` to manage custom keyframe animations (`fade-in`, `slide-down`, `pulse-slow`).
 - **Stateless Serverless Compatibility** — Refactored from stateful WebSockets (Socket.IO) to Pusher + Next.js App Router API endpoints to enable seamless deployment on serverless platforms.
 - **Client-Side Debouncing** — Keypress emissions are debounced (300ms) to prevent hitting Pusher message volume limits while keeping the synchronization feeling instantaneous.
+- **Idle Detection** — A 30-second client-side timer resets on each field interaction. If no activity is detected, the patient is automatically marked **Inactive** on the Staff Dashboard.
+- **Tab Close Detection** — Uses `navigator.sendBeacon` on the `beforeunload` event to reliably notify the server when a patient closes their browser tab, marking them as **Disconnected**.
+- **Bilingual UI (EN/TH)** — A `LanguageContext` provider wraps the app with a full translation dictionary, toggled via a Navbar button.
 
 ---
 
