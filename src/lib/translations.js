@@ -181,7 +181,7 @@ export const translations = {
     totalPatients: "ผู้ป่วยทั้งหมด",
     activePatients: "กำลังกรอก",
     submittedPatients: "ส่งฟอร์มแล้ว",
-    inactivePatients: "ไม่อยู่หน้าจอ",
+    inactivePatients: "ไม่มีความเคลื่อนไหว",
     searchPlaceholder: "ค้นหาด้วยชื่อ, อีเมล หรือรหัสผู้ป่วย...",
     filterAll: "ทั้งหมด",
     noPatientsTitle: "ยังไม่มีผู้ป่วยในระบบ",

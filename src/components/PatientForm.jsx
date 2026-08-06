@@ -190,14 +190,12 @@ export default function PatientForm() {
           <div className="flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
               <span
-                className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                  isConnected ? "bg-emerald-400 animate-ping" : "bg-rose-400"
-                }`}
+                className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${isConnected ? "bg-emerald-400 animate-ping" : "bg-rose-400"
+                  }`}
               />
               <span
-                className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
-                  isConnected ? "bg-emerald-500" : "bg-rose-500"
-                }`}
+                className={`relative inline-flex h-2.5 w-2.5 rounded-full ${isConnected ? "bg-emerald-500" : "bg-rose-500"
+                  }`}
               />
             </span>
             <span className={isConnected ? "text-emerald-600" : "text-rose-600"}>
