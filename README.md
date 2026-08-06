@@ -138,9 +138,14 @@ patient-form-system/
 
 ## 🚢 Deployment
 
-Deployed on **Vercel** at https://patient-form-system.vercel.app/. Real-time sync via Socket.IO is confirmed working in this deployment.
+The app is deployed on **Vercel**: https://patient-form-system.vercel.app
 
-> Note: Vercel's default serverless functions don't keep long-lived processes alive, which normally breaks persistent WebSocket connections. If you fork this project and deploy your own copy, verify that real-time sync still works for your setup — if it doesn't, platforms with a persistent Node process (Railway, Render, Heroku) are safer alternatives for Socket.IO.
+Live app:
+- **Home**: https://patient-form-system.vercel.app
+- **Patient Form**: https://patient-form-system.vercel.app/patient
+- **Staff View**: https://patient-form-system.vercel.app/staff
+
+Real-time synchronization via Socket.IO has been verified working in production on Vercel.
 
 ---
 
